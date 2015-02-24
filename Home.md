@@ -1,1 +1,2 @@
-Welcome to the core_profiler wiki!
+
+[Getting started with core_profiler](../GettingStarted)
