@@ -62,7 +62,7 @@ with the profiler tool:
 
 The output says that `array_len` has its value set 6.6 million times
 and provides various stats about it.  If the program had setup multiple
-probes you would see the value of all the probes.  The sumamry
+probes you would see the value of all the probes.  The summary
 subcommands can dump out various quantiles and do other things. 
 
 We can change the program to prints stats "online", i.e. when the
@@ -131,8 +131,6 @@ let () =
   done
 ```
 
-The library `Core_profiler_disabled` will be in base projections after
-the release of `jane/core_pofiler` and can be shipped in production.
 All the functions exposed in `Core_profiler_disabled.Std` are no-ops
 and do not contribute to the cost of the running program.  If `exp` is
 some expensive computation in `Probe.report p <exp>`, then one should
@@ -194,11 +192,8 @@ let () =
 └────────────┴────┴───────┴──────────┴──────────┴──────────┴──────────┴─────────┴──────────┘
 ```
 
-<!-- XCR sweeks for rjames: Explain the new rows in the above table
-     (func:p1,p2 ... func:p2,px), dt, dv, ...
--->
 In the above table there are a few new values like `func:p1,p2`. These
-refer to the chnage in time `dt` between `p1` and `p2` and the change
+refer to the change in time `dt` between `p1` and `p2` and the change
 in value `dv` between the same probes. The syntax `func:p1,p2` is an
 instance of a more general idea of of paths that we will see below. 
 
@@ -216,11 +211,11 @@ Path interests: An interest can also be a path that includes one or
 more probes of the same group.  The interest `func:p1,px` means all
 paths from the probe `func:p1` directly to the probe `func:px` with no
 intervening probes in between.  Other than the `,` separator one can
-also use the `..` sperator.  The interest `func:p1..px` means any path
+also use the `..` separator.  The interest `func:p1..px` means any path
 from `func:p1` to `func:px` that may have intervening probes in
 between.
 
-Further, path calculuation does not cross a `Group.reset`.  This means
+Further, path calculation does not cross a `Group.reset`.  This means
 that in the above code there are no paths between two calls to
 `func`. 
 
@@ -311,7 +306,7 @@ This shows the time difference along the path:
 ```
 
 One can also look at the density plot in log-scale and this is useful
-when chasing tails. This plot takes a little gettign used to, but is
+when chasing tails. This plot takes a little getting used to, but is
 handy. We scale the density to be in the range 0 to 100_000 and
 display the log10 of it as the 'y-axis' -- i.e. all y-axis values fall
 in the range 0 to 5. In log-scale a y-axis difference of 1 unit
