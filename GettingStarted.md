@@ -1,7 +1,7 @@
 # Core_profiler
 
 `Core_profiler` is a library that helps you profile programs and
-estimate various various costs. 
+estimate various costs. 
 
 Here is a toy program to help understand how to use it:
 ```ocaml
@@ -108,11 +108,11 @@ program because it has to do the work of maintaining stats in
 process.  Offline probes have been tuned to reduce the impact on the
 running process. 
 
-Finally, once you are done profiling your program and what to ship it,
+Finally, once you are done profiling your program and want to ship it,
 you can ship it as follows:
 ```ocaml
 open! Core.Std
-open Core_profiler.Std_disabled
+open Core_profiler_disabled.Std
 
 let p = Probe.create ~name:"array_len" ~units:Profiler_units.Int
 
