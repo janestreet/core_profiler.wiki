@@ -52,7 +52,7 @@ binary with profiling into production.  Running this program produces
 an output file called `profiler.dat` whose contents we can analyze
 with the profiler tool:
 ```
-+ profiler_tool.exe summary
++ core-profiler-tool summary
 ┌───────────┬───┬───────┬──────┬─────┬─────┬───────┬──────┬───────┐
 │ name      │   │ count │ mean │ min │ max │ stdev │ 5 %l │ 95 %l │
 ├───────────┼───┼───────┼──────┼─────┼─────┼───────┼──────┼───────┤
@@ -176,7 +176,7 @@ let () =
 
 
 ```
-+ ../offline_tool/bin/profiler_tool.exe summary -file profiler.dat
++ core-profiler-tool summary -file profiler.dat
 ┌────────────┬────┬───────┬──────────┬──────────┬──────────┬──────────┬─────────┬──────────┐
 │ name       │    │ count │     mean │      min │      max │    stdev │    5 %l │    95 %l │
 ├────────────┼────┼───────┼──────────┼──────────┼──────────┼──────────┼─────────┼──────────┤
@@ -224,7 +224,7 @@ different for `func:p1..px` because two-thirds of the paths went
 through `func:p2`.
 
 ```
-+ ../offline_tool/bin/profiler_tool.exe summary -file profiler.dat func:p1,px func:p1..px
++ core-profiler-tool summary -file profiler.dat func:p1,px func:p1..px
 ┌─────────────┬────┬───────┬───────┬──────┬────────┬────────┬──────┬───────┐
 │ name        │    │ count │  mean │  min │    max │  stdev │ 5 %l │ 95 %l │
 ├─────────────┼────┼───────┼───────┼──────┼────────┼────────┼──────┼───────┤
@@ -255,7 +255,7 @@ One can also generate quantile plots. This shows the value difference
 along the path:
 
 ```
-+ ../offline_tool/bin/profiler_tool.exe plot func:p1..px delta
++ core-profiler-tool plot func:p1..px delta
   0w --   5w 34.19 |----1----2----3----4----5
   6w --  11w  0.00 |
  12w --  17w  0.00 |
@@ -281,7 +281,7 @@ along the path:
 
 This shows the time difference along the path:
 ```
-+ ../offline_tool/bin/profiler_tool.exe plot 'func:p1..px~dt[0,300ns]' time_delta
++ core-profiler-tool plot 'func:p1..px~dt[0,300ns]' time_delta
  42ns --  54ns  1.80 |---
  55ns --  67ns 21.98 |----1----2----3----4----5----6----7--
  68ns --  80ns  9.28 |----1----2----3
@@ -312,7 +312,7 @@ display the log10 of it as the 'y-axis' -- i.e. all y-axis values fall
 in the range 0 to 5. In log-scale a y-axis difference of 1 unit
 implies a 10x difference in relative density.  
 ```
-+ ../offline_tool/bin/profiler_tool.exe plot 'func:p1..px~dt[0,300ns]' time_delta -log
++ core-profiler-tool plot 'func:p1..px~dt[0,300ns]' time_delta -log
  42ns --  54ns  3.26 |----1----2----3----4----5----6----7-
  55ns --  67ns  4.34 |----1----2----3----4----5----6----7----8----9---
  68ns --  80ns  3.97 |----1----2----3----4----5----6----7----8----
@@ -337,7 +337,7 @@ implies a 10x difference in relative density.
 ```
 Here are two more examples of the same:
 ```
-+ ../offline_tool/bin/profiler_tool.exe plot 'func:p1..px~dt[0,15us]' time_delta
++ core-profiler-tool plot 'func:p1..px~dt[0,15us]' time_delta
    42ns --   786ns 99.94 |----1----2----3----4----5----6----7----8----9----|
   787ns --  1.53us  0.00 |
  1.53us --  2.28us  0.00 |
@@ -362,7 +362,7 @@ Here are two more examples of the same:
 ```
 
 ```
-+ ../offline_tool/bin/profiler_tool.exe plot 'func:p1..px~dt[0,15us]' time_delta -log
++ core-profiler-tool plot 'func:p1..px~dt[0,15us]' time_delta -log
    42ns --   786ns  5.00 |----1----2----3----4----5----6----7----8----9----|
   787ns --  1.53us  0.00 |
  1.53us --  2.28us  0.00 |
@@ -401,7 +401,7 @@ and 12 micro secs. In the output below each such instance in the
 dataset is demarcated by `---`.
 
 ```
-+ ../offline_tool/bin/profiler_tool.exe log -near 'func:p1,px~dt[11.9us,12us]'
++ core-profiler-tool log -near 'func:p1,px~dt[11.9us,12us]'
 14:24:12.883846430  func:p1     v   22.37Mw
 14:24:12.883846504  func:px     v   22.37Mw
 14:24:12.883846504  func:p1,px  dt     74ns  dv       0w  v  22.37Mw
