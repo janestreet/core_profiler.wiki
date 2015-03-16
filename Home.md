@@ -1,2 +1,2 @@
 
-[Getting started with core_profiler](../GettingStarted)
+[Getting started with core_profiler](GettingStarted)
